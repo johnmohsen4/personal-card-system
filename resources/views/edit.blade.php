@@ -71,7 +71,7 @@
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Email</label>
+        <label class="form-label" select = where $users-Email>Email</label>
         <input type="email" name="Email" class="form-control" value="{{ $card->Email }}" required>
       </div>
 

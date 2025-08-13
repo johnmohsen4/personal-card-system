@@ -9,6 +9,7 @@ use Laravel\Sanctum\HasApiTokens;
 use App\Models\Permission;
 use App\Models\Log;
 use App\Models\Card;
+
 class User extends Authenticatable
 {
         use HasApiTokens, HasFactory, Notifiable;
@@ -17,6 +18,9 @@ class User extends Authenticatable
         'email',
         'password',
         'permission_id',
+        'can_add',
+        'can_edit',
+        'can_delete',
     ];
 
     protected $hidden = [
@@ -27,6 +31,9 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'can_add' => 'boolean',
+        'can_edit' => 'boolean',
+        'can_delete' => 'boolean',
     ];
 
     public function permission()
